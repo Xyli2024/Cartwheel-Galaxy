@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">Lead and worker agents</title>
+  <desc id="desc">A user sends a task to a lead agent, which draws relevant context from project memory and picks one of two modes per task. Split and Merge: Context 1, 2 and 3 go separately to Agent A, B and C, whose outputs are integrated into one result, using fewer context tokens. Discuss and Decision: all three agents get full context, cross-critique each other, and reach one decision, getting the best of every agent.</desc>
+
+  <style>
+    text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .title    { font-size: 26px; font-weight: 700; fill: #121A2B; }
+    .subtitle { font-size: 15px; fill: #5B6475; }
+    .label    { font-size: 17px; fill: #5B6475; }
+    .small    { font-size: 13px; fill: #5B6475; }
+    .heading  { font-size: 19px; font-weight: 700; fill: #121A2B; }
+    .mode     { fill: #2F6FE4; }
+    .desc     { font-size: 13px; fill: #5B6475; }
+    .chip     { font-size: 12px; font-weight: 600; fill: #2F6FE4; }
+    .agent    { font-size: 12px; fill: #1A2233; }
+    .pill     { font-size: 13px; font-weight: 700; fill: #FFFFFF; }
+    .foot     { font-size: 12.5px; fill: #5B6475; }
+    .accent   { font-weight: 700; fill: #2F6FE4; }
+    .mid      { text-anchor: middle; dominant-baseline: central; }
+  </style>
+
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text class="title" x="64" y="80">Lead and worker agents</text>
+  <text class="subtitle" x="64" y="112">A lead assigns scoped tasks to one or several workers, then verifies and integrates the results.</text>
+
+  <!-- User -->
+  <rect x="64" y="362" width="140" height="80" rx="8" fill="#FFFFFF" stroke="#1A2233" stroke-width="1.5"/>
+  <text class="mid" x="134" y="402" font-size="24" font-weight="700" fill="#121A2B">User</text>
+
+  <!-- task / result -->
+  <text class="label" x="270" y="378" text-anchor="middle">task</text>
+  <line x1="220" y1="388" x2="312" y2="388" stroke="#1A2233" stroke-width="1.5"/>
+  <path d="M319,388 L311,384 L311,392 Z" fill="#1A2233"/>
+  <line x1="318" y1="416" x2="226" y2="416" stroke="#1A2233" stroke-width="1.5"/>
+  <path d="M219,416 L227,412 L227,420 Z" fill="#1A2233"/>
+  <text class="label" x="270" y="442" text-anchor="middle">result</text>
+
+  <!-- Lead agent -->
+  <rect x="336" y="248" width="320" height="306" rx="14" fill="#EEF3FD" stroke="#2F6FE4" stroke-width="2"/>
+  <text x="366" y="294" font-size="24" font-weight="700" fill="#2F6FE4" letter-spacing="0.5">LEAD AGENT</text>
+  <text x="366" y="334" font-size="15" fill="#1A2233">Codex, Claude Code…</text>
+  <line x1="366" y1="352" x2="626" y2="352" stroke="#CBD5E6" stroke-width="1.5"/>
+  <text x="366" y="376" font-size="14" fill="#5B6475">plans · assigns · verifies · integrates</text>
+
+  <!-- relevant context -->
+  <line x1="496" y1="472" x2="496" y2="408" stroke="#1A2233" stroke-width="1.5"/>
+  <path d="M496,401 L492,409 L500,409 Z" fill="#1A2233"/>
+  <text class="small" x="508" y="442">relevant context</text>
+
+  <!-- Project memory -->
+  <rect x="366" y="482" width="260" height="46" rx="6" fill="#F7F9FC" stroke="#9AA3B2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text class="mid" x="496" y="505" font-size="17" font-weight="700" fill="#4A5366" letter-spacing="0.5">PROJECT MEMORY</text>
+
+  <!-- Lead to modes -->
+  <line x1="672" y1="356" x2="832" y2="283.6" stroke="#2F6FE4" stroke-width="2"/>
+  <path d="M840,280 L832.95,288.68 L828.83,279.57 Z" fill="#2F6FE4"/>
+  <line x1="672" y1="446" x2="832" y2="518.4" stroke="#2F6FE4" stroke-width="2"/>
+  <path d="M840,522 L828.83,522.44 L832.95,513.32 Z" fill="#2F6FE4"/>
+  <text x="758" y="396" text-anchor="middle" font-size="14" font-weight="700" fill="#2F6FE4">Flexible</text>
+  <text x="758" y="416" text-anchor="middle" font-size="12" fill="#5B6475">lead picks per task</text>
+
+  <!-- ===== Mode 1: Split & Merge ===== -->
+  <rect x="848" y="168" width="368" height="220" rx="12" fill="#F5F7FB" stroke="#D9DEE8" stroke-width="1.5"/>
+  <text class="heading" x="870" y="200"><tspan class="mode">Mode 1</tspan> · Split &amp; Merge</text>
+  <text class="desc" x="870" y="222">Separate context per agent → merged result</text>
+
+  <g>
+    <!-- contexts -->
+    <rect x="870" y="244" width="72" height="20" rx="10" fill="#E6EEFC"/>
+    <rect x="870" y="278" width="72" height="20" rx="10" fill="#E6EEFC"/>
+    <rect x="870" y="312" width="72" height="20" rx="10" fill="#E6EEFC"/>
+    <text class="chip mid" x="906" y="254">Context 1</text>
+    <text class="chip mid" x="906" y="288">Context 2</text>
+    <text class="chip mid" x="906" y="322">Context 3</text>
+
+    <!-- context to agent -->
+    <line x1="946" y1="254" x2="965" y2="254" stroke="#8A94A6" stroke-width="1.25"/>
+    <line x1="946" y1="288" x2="965" y2="288" stroke="#8A94A6" stroke-width="1.25"/>
+    <line x1="946" y1="322" x2="965" y2="322" stroke="#8A94A6" stroke-width="1.25"/>
+    <path d="M969,254 L964,251 L964,257 Z M969,288 L964,285 L964,291 Z M969,322 L964,319 L964,325 Z" fill="#8A94A6"/>
+
+    <!-- agents -->
+    <rect x="972" y="244" width="76" height="20" rx="10" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.25"/>
+    <rect x="972" y="278" width="76" height="20" rx="10" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.25"/>
+    <rect x="972" y="312" width="76" height="20" rx="10" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.25"/>
+    <text class="agent mid" x="1010" y="254">Agent A</text>
+    <text class="agent mid" x="1010" y="288">Agent B</text>
+    <text class="agent mid" x="1010" y="322">Agent C</text>
+
+    <!-- merge -->
+    <line x1="1048" y1="254" x2="1098" y2="288" stroke="#2F6FE4" stroke-width="1.5"/>
+    <line x1="1048" y1="288" x2="1093" y2="288" stroke="#2F6FE4" stroke-width="1.5"/>
+    <path d="M1099,288 L1092,284.5 L1092,291.5 Z" fill="#2F6FE4"/>
+    <line x1="1048" y1="322" x2="1098" y2="288" stroke="#2F6FE4" stroke-width="1.5"/>
+
+    <rect x="1100" y="272" width="94" height="32" rx="16" fill="#2F6FE4"/>
+    <text class="pill mid" x="1147" y="288">Integrate</text>
+  </g>
+
+  <text class="foot" x="870" y="368">Only the relevant slice · <tspan class="accent">fewer context tokens</tspan></text>
+
+  <!-- ===== Mode 2: Discuss & Decision ===== -->
+  <rect x="848" y="416" width="368" height="220" rx="12" fill="#F5F7FB" stroke="#D9DEE8" stroke-width="1.5"/>
+  <text class="heading" x="870" y="448"><tspan class="mode">Mode 2</tspan> · Discuss &amp; Decision</text>
+  <text class="desc" x="870" y="470">Full context for all → joint decision</text>
+
+  <g>
+    <!-- full context -->
+    <rect x="870" y="488" width="72" height="96" rx="8" fill="#E6EEFC"/>
+    <text class="chip mid" x="906" y="528">Full</text>
+    <text class="chip mid" x="906" y="544">context</text>
+
+    <!-- context to agents -->
+    <line x1="946" y1="502" x2="965" y2="502" stroke="#8A94A6" stroke-width="1.25"/>
+    <line x1="946" y1="536" x2="965" y2="536" stroke="#8A94A6" stroke-width="1.25"/>
+    <line x1="946" y1="570" x2="965" y2="570" stroke="#8A94A6" stroke-width="1.25"/>
+    <path d="M969,502 L964,499 L964,505 Z M969,536 L964,533 L964,539 Z M969,570 L964,567 L964,573 Z" fill="#8A94A6"/>
+
+    <!-- discussion group -->
+    <rect x="963" y="485" width="94" height="102" rx="6" fill="none" stroke="#9AA3B2" stroke-width="1.25" stroke-dasharray="4 3"/>
+
+    <!-- agents -->
+    <rect x="972" y="492" width="76" height="20" rx="10" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.25"/>
+    <rect x="972" y="526" width="76" height="20" rx="10" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.25"/>
+    <rect x="972" y="560" width="76" height="20" rx="10" fill="#FFFFFF" stroke="#8A94A6" stroke-width="1.25"/>
+    <text class="agent mid" x="1010" y="502">Agent A</text>
+    <text class="agent mid" x="1010" y="536">Agent B</text>
+    <text class="agent mid" x="1010" y="570">Agent C</text>
+
+    <!-- cross-critique -->
+    <line x1="1010" y1="517" x2="1010" y2="521" stroke="#8A94A6" stroke-width="1.25"/>
+    <line x1="1010" y1="551" x2="1010" y2="555" stroke="#8A94A6" stroke-width="1.25"/>
+    <path d="M1010,513.5 L1007.25,517.5 L1012.75,517.5 Z M1010,524.5 L1007.25,520.5 L1012.75,520.5 Z M1010,547.5 L1007.25,551.5 L1012.75,551.5 Z M1010,558.5 L1007.25,554.5 L1012.75,554.5 Z" fill="#8A94A6"/>
+
+    <!-- converge -->
+    <line x1="1057" y1="502" x2="1098" y2="536" stroke="#2F6FE4" stroke-width="1.5"/>
+    <line x1="1057" y1="536" x2="1093" y2="536" stroke="#2F6FE4" stroke-width="1.5"/>
+    <path d="M1099,536 L1092,532.5 L1092,539.5 Z" fill="#2F6FE4"/>
+    <line x1="1057" y1="570" x2="1098" y2="536" stroke="#2F6FE4" stroke-width="1.5"/>
+
+    <rect x="1100" y="520" width="94" height="32" rx="16" fill="#2F6FE4"/>
+    <text class="pill mid" x="1147" y="536">Decision</text>
+  </g>
+
+  <text class="foot" x="870" y="616">Cross-critique, one decision · <tspan class="accent">best of every agent</tspan></text>
+</svg>
