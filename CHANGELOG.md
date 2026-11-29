@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Docs: Gemini through the Antigravity CLI can also be the lead; Antigravity loads skills from `~/.agents/skills`. The architecture diagram lists Gemini as a lead and names the worker types.
+- Docs: Gemini review runs are protected by denied write, command, and MCP permissions (Antigravity ignores plan mode while slash commands are disabled).
+
 ## 0.2.0
 
 - **Gemini worker.** `gemini` is a built-in worker that runs through the Antigravity CLI (`agy`) and its signed-in subscription. Review runs are denied write, command, and MCP permissions; `--write` runs are sandboxed to `--cwd`. Gemini API keys are stripped from its environment so subscription work is not billed to an API key.

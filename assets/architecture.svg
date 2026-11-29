@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
   <title id="title">Lead and worker agents</title>
-  <desc id="desc">A user sends a task to a lead agent, which draws relevant context from project memory and picks one of two modes per task. Split and Merge: Context 1, 2 and 3 go separately to Agent A, B and C, whose outputs are integrated into one result, using fewer context tokens. Discuss and Decision: all three agents get full context, cross-critique each other, and reach one decision, getting the best of every agent.</desc>
+  <desc id="desc">A user sends a task to a lead agent (Codex, Claude Code or Gemini), which draws relevant context from project memory and picks one of two modes per task. Split and Merge: Context 1, 2 and 3 go separately to Agent A, B and C, whose outputs are integrated into one result, using fewer context tokens. Discuss and Decision: all three agents get full context, cross-critique each other, and reach one decision, getting the best of every agent. Workers can be Codex, Claude Code, Gemini, OpenAI-compatible APIs or local Ollama models.</desc>
 
   <style>
     text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -24,6 +24,7 @@
   <!-- Title -->
   <text class="title" x="64" y="80">Lead and worker agents</text>
   <text class="subtitle" x="64" y="112">A lead assigns scoped tasks to one or several workers, then verifies and integrates the results.</text>
+  <text class="subtitle" x="64" y="138"><tspan font-weight="700" fill="#121A2B">Workers:</tspan> Codex, Claude Code, Gemini, OpenAI-compatible APIs, or local Ollama models</text>
 
   <!-- User -->
   <rect x="64" y="362" width="140" height="80" rx="8" fill="#FFFFFF" stroke="#1A2233" stroke-width="1.5"/>
@@ -40,7 +41,7 @@
   <!-- Lead agent -->
   <rect x="336" y="248" width="320" height="306" rx="14" fill="#EEF3FD" stroke="#2F6FE4" stroke-width="2"/>
   <text x="366" y="294" font-size="24" font-weight="700" fill="#2F6FE4" letter-spacing="0.5">LEAD AGENT</text>
-  <text x="366" y="334" font-size="15" fill="#1A2233">Codex, Claude Code…</text>
+  <text x="366" y="334" font-size="15" fill="#1A2233">Codex, Claude Code, Gemini…</text>
   <line x1="366" y1="352" x2="626" y2="352" stroke="#CBD5E6" stroke-width="1.5"/>
   <text x="366" y="376" font-size="14" fill="#5B6475">plans · assigns · verifies · integrates</text>
 

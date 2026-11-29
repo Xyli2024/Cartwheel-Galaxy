@@ -9,7 +9,7 @@
 - **Switching agents means starting over**: project background, constraints, and earlier decisions all need explaining again.
 - **You have institution-provided access** that you rarely get to use.
 
-Cartwheel is designed to make those agents work together over weeks or months, within one project or across many. It uses a portable Agent Skill, with Codex CLI or Claude Code as the lead and other coding agents (including Gemini through the Antigravity CLI), hosted LLMs, or personal local models as workers.
+Cartwheel is designed to make those agents work together over weeks or months, within one project or across many. It uses a portable Agent Skill, with Codex CLI, Claude Code, or Gemini (through the Antigravity CLI) as the lead, and any of those coding agents, hosted LLMs, or personal local models as workers.
 
 ## One lead, the right context, the right workers
 
@@ -35,7 +35,7 @@ Cartwheel is designed to make those agents work together over weeks or months, w
 
 ## Get started
 
-- **Install locally:** From the Cartwheel repository root, link the same skill into either or both agents:
+- **Install locally:** From the Cartwheel repository root, link the same skill for Codex and Antigravity (`~/.agents/skills`) and for Claude Code (`~/.claude/skills`):
 
   ```sh
   mkdir -p ~/.agents/skills ~/.claude/skills
@@ -44,8 +44,8 @@ Cartwheel is designed to make those agents work together over weeks or months, w
   ```
 
 - **Run the CLI examples:** Commands below assume the Cartwheel repository is your current directory. From another directory, use `python3 /absolute/path/to/cartwheel/scripts/cartwheel.py` instead; `--cwd` names the project you want agents to work on.
-- **Start using it:** Open a new Codex or Claude Code session in your project. Ask for `$cartwheel` in Codex or `/cartwheel` in Claude Code. Python 3 and your chosen worker CLIs must be available locally. Run `python3 scripts/cartwheel.py status` to see enabled, configured workers; this does not check account quota or live connections.
-- **Add Gemini:** `gemini` is built in. Install the Antigravity CLI (`agy`) and sign in once by running `agy` in a terminal; Cartwheel then uses that subscription in headless mode. `GEMINI_API_KEY` and related Google API variables are removed from the worker's environment, so a Gemini run is not billed to an API key by accident. Review runs use plan mode with write, command, and MCP permissions denied; `--write` runs use accept-edits mode inside a sandbox limited to `--cwd`. Antigravity keeps one sign-in for the whole system, so it cannot hold two Gemini accounts side by side.
+- **Start using it:** Open a new Codex, Claude Code, or Antigravity session in your project. Ask for `$cartwheel` in Codex or `/cartwheel` in Claude Code or Antigravity. Python 3 and your chosen worker CLIs must be available locally. Run `python3 scripts/cartwheel.py status` to see enabled, configured workers; this does not check account quota or live connections.
+- **Add Gemini:** `gemini` is built in. Install the Antigravity CLI (`agy`) and sign in once by running `agy` in a terminal; Cartwheel then uses that subscription in headless mode. `GEMINI_API_KEY` and related Google API variables are removed from the worker's environment, so a Gemini run is not billed to an API key by accident. Review runs deny write, command, and MCP permissions; `--write` runs may edit files and run commands, sandboxed to `--cwd`. Antigravity keeps one sign-in for the whole system, so it cannot hold two Gemini accounts side by side.
 - **Use a second Codex or Claude account:** Point a profile at the separate configuration directory where that account is signed in, such as an institution-provided plan:
 
   ```sh
@@ -110,7 +110,7 @@ Cartwheel is designed to make those agents work together over weeks or months, w
 
 ## Requirements and limits
 
-- Python 3.9 or later. Bring your own access to the agents or models you want to use, including local models. Codex and Claude Code are currently supported as lead agents; support for other lead agents is planned.
+- Python 3.9 or later. Bring your own access to the agents or models you want to use, including local models. Codex, Claude Code, and Gemini (Antigravity CLI) are supported as lead agents.
 - `status` shows whether each worker is configured and its command is installed. It does not check remaining quota, and for Gemini it cannot confirm the sign-in; a short test run is the reliable check.
 
 ## Acknowledgement
