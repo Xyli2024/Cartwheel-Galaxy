@@ -9,7 +9,7 @@
 - **Switching agents means starting over**: project background, constraints, and earlier decisions all need explaining again.
 - **You have institution-provided access** that you rarely get to use.
 
-Cartwheel is designed to make those agents work together over weeks or months, within one project or across many. It uses a portable Agent Skill, with Codex CLI or Claude Code as the lead and other coding agents, hosted LLMs, or personal local models as workers.
+Cartwheel is designed to make those agents work together over weeks or months, within one project or across many. It uses a portable Agent Skill, with Codex CLI or Claude Code as the lead and other coding agents (including Gemini through the Antigravity CLI), hosted LLMs, or personal local models as workers.
 
 ## One lead, the right context, the right workers
 
@@ -45,6 +45,16 @@ Cartwheel is designed to make those agents work together over weeks or months, w
 
 - **Run the CLI examples:** Commands below assume the Cartwheel repository is your current directory. From another directory, use `python3 /absolute/path/to/cartwheel/scripts/cartwheel.py` instead; `--cwd` names the project you want agents to work on.
 - **Start using it:** Open a new Codex or Claude Code session in your project. Ask for `$cartwheel` in Codex or `/cartwheel` in Claude Code. Python 3 and your chosen worker CLIs must be available locally. Run `python3 scripts/cartwheel.py status` to see enabled, configured workers; this does not check account quota or live connections.
+- **Add Gemini:** `gemini` is built in. Install the Antigravity CLI (`agy`) and sign in once by running `agy` in a terminal; Cartwheel then uses that subscription in headless mode. `GEMINI_API_KEY` and related Google API variables are removed from the worker's environment, so a Gemini run is not billed to an API key by accident. Review runs use plan mode with write, command, and MCP permissions denied; `--write` runs use accept-edits mode inside a sandbox limited to `--cwd`. Antigravity keeps one sign-in for the whole system, so it cannot hold two Gemini accounts side by side.
+- **Use a second Codex or Claude account:** Point a profile at the separate configuration directory where that account is signed in, such as an institution-provided plan:
+
+  ```sh
+  python3 scripts/cartwheel.py agent add codex-work --type codex --home ~/.codex-work
+  python3 scripts/cartwheel.py agent add claude-work --type claude --home ~/.claude-work
+  ```
+
+  The profile runs with that directory as `CODEX_HOME` or `CLAUDE_CONFIG_DIR` and drops API-key variables that would override its sign-in. Sign in once with `CODEX_HOME=~/.codex-work codex login` (or the Claude equivalent). `status --check-login` asks each Codex profile whether it is signed in.
+- **Choose models and effort:** A CLI profile can store defaults, for example `agent add gemini-fast --type gemini --model gemini-3.8-flash-medium` or `--effort high`. Any `run` can override them with `--model ID` and `--effort low|medium|high|xhigh|max`; the backend decides which values it accepts. For Gemini, `auto` (the default) picks the newest Gemini family listed for your account, preferring the variant that matches the effort. `agent models NAME` lists what a Gemini account, Ollama server, or API endpoint offers. Each result reports the model and effort it used.
 - **Register a hosted API:** Give the endpoint a short name. Cartwheel supports OpenAI-compatible chat completions endpoints:
 
   ```sh
@@ -52,7 +62,7 @@ Cartwheel is designed to make those agents work together over weeks or months, w
     --url https://provider.example/v1/chat/completions --model model-id --prompt-key
   ```
 
-  `--prompt-key` reads the key without echoing it and stores it in `~/.cartwheel/keys.json` by default, outside the repository. To keep the key in your own environment instead, use `--key-env MY_API_KEY` and set that variable before running Cartwheel.
+  The same form works for any OpenAI-compatible provider, such as DeepSeek or a Gemini API key at `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions`. `--prompt-key` reads the key without echoing it and stores it in `~/.cartwheel/keys.json` by default, outside the repository. To keep the key in your own environment instead, use `--key-env MY_API_KEY` and set that variable before running Cartwheel.
 - **Register a local model:** With Ollama running and the model installed, run `python3 scripts/cartwheel.py agent add my-local --type local --model model-id`. Add `--url` for a different Ollama chat endpoint or `--num-ctx` for its context window. Local models need no API key.
 - **Manage agents:** Use these commands to check, pause, restore, or delete a registered API:
 
@@ -74,6 +84,7 @@ Cartwheel is designed to make those agents work together over weeks or months, w
     --task-file /path/to/task.md --cwd /path/to/project
   ```
 
+  API workers return text only. To let one look at files, add `--allow-path docs --allow-path src/module.py` (paths inside `--cwd`): the model gets read-only tools to list, read, and search exactly those paths. Hidden credential and agent-configuration files such as `.env`, `.git`, `.ssh`, and key files stay excluded.
 - **Split work in a terminal:** Run `python3 scripts/cartwheel.py split --interactive --cwd /path/to/project`. Enter an agent name, its task and context, then `END` on its own line. Answer the edit permission and work directory prompts. Repeat for more agents; type `done` as the next agent name to start the work.
 - **Split work from an agent chat:** Ask `$cartwheel split` or `/cartwheel split`, then provide one agent and task at a time, ending with `done`. The lead creates the plan and reviews the results. For a saved plan, task files can carry distinct context:
 
@@ -81,15 +92,17 @@ Cartwheel is designed to make those agents work together over weeks or months, w
   {
     "parts": [
       {"name": "module-a", "agent": "codex", "task_file": "context-1.md"},
-      {"name": "module-b", "agent": "my-api", "task_file": "context-2.md"}
+      {"name": "module-b", "agent": "gemini", "task_file": "context-2.md", "effort": "low"},
+      {"name": "module-c", "agent": "my-api", "task_file": "context-3.md"}
     ]
   }
   ```
 
   Run `python3 scripts/cartwheel.py split --plan /path/to/plan.json --cwd /path/to/project`. Parts run concurrently. For edits, add `"write": true` and give each writable part its own `"cwd"` worktree or directory.
 - **Discuss with all agents:** Put the full shared context in one task file. Run `python3 scripts/cartwheel.py discuss --task-file /path/to/task.md --cwd /path/to/project`. Cartwheel uses every enabled, configured agent by default, including registered paid APIs; round two shares attributed views for critique.
-- **Discuss with selected agents:** Add `--agents codex,my-api` or name any other subset of at least two agents. In chat, ask `$cartwheel discuss` or `/cartwheel discuss` and list the agents you want; omit the list for all enabled agents.
+- **Discuss with selected agents:** Add `--agents codex,gemini,my-api` or name any other subset of at least two agents. Set models or effort per participant with repeatable `--model gemini=gemini-3.8-flash-high` and `--effort codex=high`. In chat, ask `$cartwheel discuss` or `/cartwheel discuss` and list the agents you want; omit the list for all enabled agents.
 - **Reuse a confirmed decision:** Run `python3 scripts/cartwheel.py memory add --title "Decision title" --file /path/to/note.md --cwd /path/to/project`. Cartwheel retrieves matching project notes for later work. Add `--scope global` for notes shared across projects. Local state stays under `~/.cartwheel` by default; `CARTWHEEL_HOME` changes that location.
+- **Look back at earlier runs:** Every result line carries a `session` ID. `python3 scripts/cartwheel.py history` lists recent runs with their agent, model, effort, and status; `history --session ID` shows every task packet and full reply from one run, split, or discussion. History stays in the local state database (mode `0600`); set `CARTWHEEL_HISTORY=0` to stop recording.
 - **Keep notes current:** Use `memory list` and `memory delete --title "Decision title"`. Add `--no-memory` to a worker command when saved notes should stay out of that handoff.
 - **Keep existing environment settings:** The older `--agent api` and `--agent local` forms still work with `CARTWHEEL_API_*` and `CARTWHEEL_LOCAL_*` variables. Named profiles let several APIs or local models coexist.
 - **Let long work continue:** Add `--detach --out /path/to/results.jsonl` to `run`, `split`, or `discuss`. Results arrive one by one; the last line reports `complete` or `failed`. `CARTWHEEL_TIMEOUT` sets the per-worker limit in seconds (default: 3600). Keep task and result files outside the repository when they contain private material.
@@ -97,7 +110,8 @@ Cartwheel is designed to make those agents work together over weeks or months, w
 
 ## Requirements and limits
 
-- Bring your own access to the agents or models you want to use, including local models. Codex and Claude Code are currently supported as lead agents; support for other lead agents is planned.
+- Python 3.9 or later. Bring your own access to the agents or models you want to use, including local models. Codex and Claude Code are currently supported as lead agents; support for other lead agents is planned.
+- `status` shows whether each worker is configured and its command is installed. It does not check remaining quota, and for Gemini it cannot confirm the sign-in; a short test run is the reliable check.
 
 ## Acknowledgement
 

@@ -1,3 +1,7 @@
+import json
+import os
+import sqlite3
+import subprocess
 import tempfile
 import unittest
 import sys
@@ -8,7 +12,27 @@ from unittest.mock import patch
 from scripts import cartwheel
 
 
+def echo(agent, task, cwd, write=False, memory=True, **options):
+    return {"result": task}
+
+
 class CartwheelTests(unittest.TestCase):
+    def setUp(self):
+        # Keep every test's registry, memory and run history out of the real state directory.
+        self._state = tempfile.TemporaryDirectory()
+        root = Path(self._state.name)
+        self._patches = [patch.object(cartwheel, "STATE_DIR", root),
+                         patch.object(cartwheel, "DB_PATH", root / "memory.sqlite3"),
+                         patch.object(cartwheel, "AGENTS_PATH", root / "agents.json"),
+                         patch.object(cartwheel, "KEYS_PATH", root / "keys.json")]
+        for item in self._patches:
+            item.start()
+
+    def tearDown(self):
+        for item in reversed(self._patches):
+            item.stop()
+        self._state.cleanup()
+
     def test_register_disable_enable_and_remove_api(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -88,13 +112,13 @@ class CartwheelTests(unittest.TestCase):
             plan.write_text('{"parts": ['
                             '{"name": "a", "agent": "codex", "task_file": "a.md"},'
                             '{"name": "b", "agent": "claude", "task_file": "b.md"}]}')
-            with patch.object(cartwheel, "worker", side_effect=lambda agent, task, cwd, write, memory: task):
+            with patch.object(cartwheel, "worker", side_effect=echo):
                 result = cartwheel.split(plan, root)
             self.assertEqual({part["part"]: part["result"] for part in result},
                              {"a": "Context A", "b": "Context B"})
 
     def test_discussion_shares_attributed_views_in_second_round(self):
-        with patch.object(cartwheel, "worker", side_effect=lambda agent, task, cwd, write, memory: task):
+        with patch.object(cartwheel, "worker", side_effect=echo):
             result = cartwheel.discuss(["codex", "claude"], "Full context", Path("."), 2)
         self.assertEqual(len(result), 4)
         first_round = {part["agent"]: part["result"] for part in result if part["round"] == 1}
@@ -113,10 +137,10 @@ class CartwheelTests(unittest.TestCase):
                             '{"name": "a", "agent": "codex", "task_file": "a.md"},'
                             '{"name": "b", "agent": "claude", "task_file": "b.md"}]}')
 
-            def worker(agent, task, cwd, write, memory):
+            def worker(agent, task, cwd, write, memory, **options):
                 if agent == "codex":
                     raise RuntimeError("worker unavailable")
-                return "finished"
+                return {"result": "finished"}
 
             with patch.object(cartwheel, "worker", side_effect=worker):
                 result = cartwheel.split(plan, root)
@@ -128,7 +152,7 @@ class CartwheelTests(unittest.TestCase):
         answers = iter(["codex", "Task one", "END", "n", "", "claude", "Task two",
                         "END", "n", "", "done"])
         with patch("builtins.input", side_effect=lambda prompt="": next(answers)), patch.object(
-            cartwheel, "worker", side_effect=lambda agent, task, cwd, write, memory: task
+            cartwheel, "worker", side_effect=echo
         ):
             result = cartwheel.split_interactive(Path.cwd())
         self.assertEqual({part["agent"]: part["result"] for part in result},
